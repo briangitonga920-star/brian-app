@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Brian Gitonga, Web Developer in Meru. Websites, CV and contact.">
+<meta name="theme-color" content="#0f0f0f">
+<title>BRIAN APP | Web Developer Meru</title>
+<style>
+:root{--gold:#ffcc00;--bg:#0f0f0f;--card:#1a1a1a;--field:#2a2a2a;--green:#25D366;--red:#ff5252}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#fff;padding-bottom:30px}
+input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:0;background:var(--field);color:#fff;font-size:15px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:10px;font-weight:bold;font-size:15px;text-align:center;text-decoration:none;cursor:pointer;background:var(--gold);color:#000;margin-top:8px}
+.btn.wa{background:var(--green);color:#fff}
+.btn.call{background:#007bff;color:#fff}
+.btn.mail{background:#ea4335;color:#fff}
+.btn.black{background:#000;color:#fff}
+.btn.red{background:#c62828;color:#fff;width:auto;padding:8px 15px;margin:0}
+.btn.ghost{width:auto;background:none;color:var(--gold);padding:5px;margin:0;font-weight:normal;font-size:13px}
+.btn.small{width:auto;display:inline-block;padding:6px 11px;font-size:13px;margin:0;background:var(--field);color:#fff}
+.btn.small.danger{background:#c62828}
+.login{max-width:360px;margin:30px auto;padding:25px;background:var(--card);border-radius:15px;text-align:center}
+.logo{width:90px;height:90px;background:var(--gold);border-radius:20px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:55px;font-weight:900;color:#000;position:relative}
+.logo.sm{width:60px;height:60px;font-size:35px}
+.logo span{font-size:14px;position:absolute;bottom:8px;right:10px;background:#000;color:var(--gold);padding:2px 5px;border-radius:5px}
+.logoSmall{width:40px;height:40px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#000}
+.brand{color:var(--gold);margin:10px 0 0}
+.sub{color:#aaa;margin:5px 0 15px}
+.muted{color:#aaa}
+.small-text{font-size:12px;color:#888}
+.err{color:var(--red);min-height:1em}
+.ok{color:var(--green);min-height:1em}
+.top{padding:15px;display:flex;justify-content:space-between;align-items:center;background:var(--card)}
+.who{display:flex;gap:10px;align-items:center}
+.who small{color:#aaa;font-size:11px}
+.tabs{display:flex;gap:8px;padding:12px}
+.tab{flex:1;padding:10px 6px;border:0;border-radius:10px;background:var(--field);color:#fff;font-weight:bold;font-size:13px;cursor:pointer}
+.tab.on{background:var(--gold);color:#000}
+.card{background:var(--card);margin:12px;padding:16px;border-radius:14px}
+.payment{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.center{text-align:center}
+.big{font-size:28px;font-weight:bold;color:var(--gold);margin-top:8px}
+.tag{background:var(--gold);color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.activeTag{display:inline-block;background:var(--green);color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin:10px 0}
+.progress{height:10px;background:var(--field);border-radius:10px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;width:0;background:var(--gold);transition:width .4s}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--field)}
+.row b{text-align:right;word-break:break-word}
+.cv{background:#fff;color:#000;padding:18px;border-radius:14px;margin:12px}
+.cv hr{border:0;border-top:1px solid #ddd;margin:12px 0}
+.cv p{margin:6px 0}
+.cv h4{margin:6px 0}
+.cv .center{text-align:center}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #cv, #cv *{visibility:visible}
+  #cv{position:absolute;left:0;top:0;width:100%;margin:0;border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login">
+  <div class="logo">B<span>&lt;/&gt;</span></div>
+  <h1 class="brand">BRIAN APP</h1>
+  <p class="sub">Web Developer | Meru</p>
+  <input id="user" placeholder="Username" aria-label="Username" autocomplete="username">
+  <input id="pass" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') login()">
+  <button class="btn" type="button" onclick="login()">LOGIN</button>
+  <p><button class="btn ghost" type="button" onclick="showForgot()">Forgot Password?</button></p>
+  <p id="err" class="err" role="alert"></p>
+  <p class="small-text">📞 0795900735<br>✉️ briangitonga920@gmail.com</p>
+</div>
+
+<!-- FORGOT PASSWORD -->
+<div id="forgotPage" class="login" hidden>
+  <div class="logo">B<span>&lt;/&gt;</span></div>
+  <h2 class="brand">RESET PASSWORD</h2>
+  <input id="fuser" placeholder="Username" aria-label="Username" autocomplete="username">
+  <input id="fnew" type="password" placeholder="New password (at least 6 characters)" aria-label="New password" autocomplete="new-password">
+  <input id="fconfirm" type="password" placeholder="Confirm new password" aria-label="Confirm new password" autocomplete="new-password" onkeydown="if(event.key==='Enter') resetPass()">
+  <button class="btn" type="button" onclick="resetPass()">CHANGE PASSWORD</button>
+  <p><button class="btn ghost" type="button" onclick="backToLogin()">← Back to Login</button></p>
+  <p id="ferr" class="err" role="alert"></p>
+  <p id="fsuccess" class="ok"></p>
+</div>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="who">
+      <div class="logoSmall">B</div>
+      <div><b>BRIAN APP</b><br><small>0795900735 | briangitonga920@gmail.com</small></div>
+    </div>
+    <button class="btn red" type="button" onclick="logout()">Logout</button>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab on" type="button" data-tab="p1" onclick="showTab('p1')">📊 Account</button>
+    <button class="tab" type="button" data-tab="p2" onclick="showTab('p2')">🌐 Websites</button>
+    <button class="tab" type="button" data-tab="p3" onclick="showTab('p3')">📢 Market Me</button>
+  </nav>
+
+  <!-- ACCOUNT -->
+  <section id="p1">
+    <div class="card center">
+      <div class="logo sm">B<span>&lt;/&gt;</span></div>
+      <h2 style="margin:10px 0 5px">BRIAN GITONGA</h2>
+      <p class="sub">Web Developer | Meru</p>
+      <span class="activeTag">● AVAILABLE FOR WORK</span>
+      <div class="big">Ksh <span id="total">0</span></div>
+      <small class="muted">Total earned</small>
+      <div class="progress"><div id="bar"></div></div>
+      <small>Goal: Ksh 50,000 - You are at <span id="pct">0</span>%</small>
+    </div>
+
+    <a class="btn wa" href="https://wa.me/254795900735">💬 WhatsApp Brian - 0795900735</a>
+    <button class="btn" type="button" onclick="window.print()">🖨️ PRINT CV</button>
+
+    <div class="cv" id="cv">
+      <h3 class="center" style="margin:0">📄 MY CV</h3>
+      <p class="center" style="font-weight:bold;font-size:18px;margin:5px 0">MIRITI BRIAN GITONGA</p>
+      <p class="center" style="margin:0">Web Developer / Programmer</p>
+      <hr>
+      <p><b>📍 Location:</b> Maua Town, Meru</p>
+      <p><b>📞 Phone:</b> 0795900735 / 0788291103</p>
+      <p><b>📧 Email:</b> briangitonga920@gmail.com</p>
+      <hr>
+      <h4>🎓 EDUCATION</h4>
+      <p><b>Primary:</b> Allamano Pry Sch</p>
+      <p><b>High School:</b> Meru School</p>
+      <p><b>Campus:</b> Meru School</p>
+      <p><b>Course:</b> Bachelor in IT and Accounting - Second Upper Class</p>
+      <hr>
+      <h4>💻 SKILLS</h4>
+      <p>HTML, CSS, JavaScript, Web Development, Programming, IT &amp; Accounting</p>
+      <hr>
+      <h4>💼 EXPERIENCE</h4>
+      <p>✅ County Government of Meru</p>
+      <p>✅ Kinginya and Sons Distributors</p>
+      <p>✅ Red Rose Hotel</p>
+      <hr>
+      <h4>🗣️ LANGUAGES</h4>
+      <p>English, Kiswahili and French</p>
+      <hr>
+      <h4>👥 REFEREES</h4>
+      <p><b>1. Ndwiga Nyaga</b><br>County Government of Meru<br>📞 0720 222866</p>
+      <p><b>2. Mr. Kinginya</b><br>Kinginya and Sons Distributors<br>📞 +254 704 128135</p>
+      <p><b>3. Ida Cate</b><br>Red Rose Hotel<br>📞 0718147498</p>
+      <hr>
+      <p class="center" style="font-weight:bold">🔥 Natengeneza Website na Bei Nafuu!</p>
+      <a class="btn wa" href="https://wa.me/254795900735">💬 WhatsApp Me - 0795900735</a>
+      <a class="btn black" href="mailto:briangitonga920@gmail.com">📧 Email Me</a>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Account Details</h3>
+      <div class="row"><span>Account Name</span><b>Brian Gitonga</b></div>
+      <div class="row"><span>Location</span><b>Meru</b></div>
+      <div class="row"><span>Phone</span><b>0795900735</b></div>
+      <div class="row"><span>Email</span><b style="font-size:12px">briangitonga920@gmail.com</b></div>
+      <div class="row"><span>Account Type</span><b>Developer Pro</b></div>
+      <div class="row"><span>Member Since</span><b>2026</b></div>
+      <div class="row"><span>Websites Built</span><b>2</b></div>
+      <div class="row"><span>Payments Recorded</span><b id="count">0</b></div>
+      <div class="row"><span>Total Earned</span><b style="color:var(--gold)">Ksh <span id="total2">0</span></b></div>
+    </div>
+
+    <div class="card">
+      <b>+ Add Payment Received</b>
+      <input id="desc" placeholder="What job? Example: Hotel Website" aria-label="Job description" maxlength="80">
+      <input id="amt" type="number" min="1" placeholder="How much? Example: 12000" aria-label="Amount in Ksh">
+      <button class="btn" type="button" onclick="addMoney()">ADD TO ACCOUNT</button>
+      <p id="msg" class="small-text" role="status"></p>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <!-- WEBSITES -->
+  <section id="p2" hidden>
+    <div class="card">
+      <h3 style="margin-top:0">1. SHERIKO MEDIA</h3>
+      <p>Media Services Website - Meru</p>
+      <span class="tag">Ksh 15,000</span>
+      <a class="btn" href="https://briangitonga920-star.github.io/sheriko-media" target="_blank" rel="noopener">VIEW WEBSITE ↗</a>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">2. RED ROSE HOTEL</h3>
+      <p>Hotel Website - Booking + Menu</p>
+      <span class="tag">Ksh 12,000</span>
+      <a class="btn" href="https://redrosehotel.co.ke" target="_blank" rel="noopener">VIEW WEBSITE ↗</a>
+    </div>
+  </section>
+
+  <!-- MARKET ME -->
+  <section id="p3" hidden>
+    <div class="card center">
+      <div class="logo sm">B<span>&lt;/&gt;</span></div>
+      <h2>BRIAN - Web Developer | Meru</h2>
+      <p>I built Sheriko Media &amp; RedRose Hotel<br>Do you want me to build one like these for you?</p>
+      <p style="font-size:18px;font-weight:bold;color:var(--gold)">📞 0795900735<br><span style="font-size:14px">✉️ briangitonga920@gmail.com</span></p>
+      <a class="btn wa" href="https://wa.me/254795900735?text=Hi%20Brian!%20I%20saw%20your%20work%20Sheriko%20Media%20and%20RedRose%20Hotel.%20I%20want%20a%20website!" target="_blank" rel="noopener">CHAT WITH BRIAN ON WHATSAPP</a>
+      <a class="btn call" href="tel:+254795900735">📞 CALL NOW</a>
+      <a class="btn mail" href="mailto:briangitonga920@gmail.com?subject=I%20Want%20A%20Website&amp;body=Hi%20Brian,%20I%20saw%20your%20work.">✉️ SEND EMAIL</a>
+      <a id="shareBtn" class="btn black" href="#" target="_blank" rel="noopener">SHARE MY WORK TO STATUS</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const KEY_PASS = 'brianPass';
+const KEY_PAY = 'brianPayments';
+const GOAL = 50000;
+const DEFAULT_PAY = [
+  {d: 'Sheriko Media Website', a: 15000},
+  {d: 'RedRose Hotel Website', a: 12000}
+];
+const SHARE_TEXT = 'Hi! I am Brian - Web Developer in Meru 📞 0795900735 ✉️ briangitonga920@gmail.com. I built Sheriko Media (https://briangitonga920-star.github.io/sheriko-media) & RedRose Hotel (https://redrosehotel.co.ke). Do you want a website like these? Chat me!';
+
+// Some viewers (like a chat preview) block browser storage. Fall back to memory so the app still runs.
+const memory = {};
+function storeGet(k) {
+  try {
+    const v = localStorage.getItem(k);
+    if (v !== null) return v;
+  } catch (e) {}
+  return Object.prototype.hasOwnProperty.call(memory, k) ? memory[k] : null;
+}
+function storeSet(k, v) {
+  memory[k] = String(v);
+  try { localStorage.setItem(k, String(v)); } catch (e) {}
+}
+if (!storeGet(KEY_PASS)) storeSet(KEY_PASS, '1234');
+
+function $(id) { return document.getElementById(id); }
+
+function getPayments() {
+  try {
+    const saved = JSON.parse(storeGet(KEY_PAY));
+    if (Array.isArray(saved)) return saved;
+  } catch (e) {}
+  return DEFAULT_PAY.slice();
+}
+function savePayments(list) { storeSet(KEY_PAY, JSON.stringify(list)); }
+
+function flash(msg, bad) {
+  const el = $('msg');
+  el.textContent = msg;
+  el.style.color = bad ? 'var(--red)' : 'var(--green)';
+}
+
+function login() {
+  const u = $('user').value.trim().toLowerCase();
+  const p = $('pass').value;
+  if (u === 'brian' && p === storeGet(KEY_PASS)) {
+    $('err').textContent = '';
+    $('loginPage').hidden = true;
+    $('app').hidden = false;
+    showTab('p1');
+    render();
+  } else {
+    $('err').textContent = 'Wrong username or password!';
+  }
+}
+
+function logout() {
+  $('pass').value = '';
+  $('err').textContent = '';
+  $('app').hidden = true;
+  $('loginPage').hidden = false;
+}
+
+function showForgot() {
+  $('loginPage').hidden = true;
+  $('forgotPage').hidden = false;
+}
+function backToLogin() {
+  $('forgotPage').hidden = true;
+  $('loginPage').hidden = false;
+}
+
+function resetPass() {
+  const u = $('fuser').value.trim().toLowerCase();
+  const n = $('fnew').value;
+  const c = $('fconfirm').value;
+  $('ferr').textContent = '';
+  $('fsuccess').textContent = '';
+  if (u !== 'brian') { $('ferr').textContent = 'Wrong username!'; return; }
+  if (n.length < 6) { $('ferr').textContent = 'Password must be at least 6 characters'; return; }
+  if (n !== c) { $('ferr').textContent = 'Passwords do not match!'; return; }
+  storeSet(KEY_PASS, n);
+  $('fsuccess').textContent = '✅ Password changed. Use it to log in on this device.';
+  setTimeout(function () {
+    backToLogin();
+    $('pass').value = '';
+    $('fsuccess').textContent = '';
+  }, 1500);
+}
+
+function showTab(name) {
+  ['p1', 'p2', 'p3'].forEach(function (id) { $(id).hidden = (id !== name); });
+  document.querySelectorAll('.tab').forEach(function (b) {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on);
+  });
+}
+
+function render() {
+  const list = getPayments();
+  const total = list.reduce(function (s, m) { return s + Number(m.a); }, 0);
+  const pct = Math.min(100, Math.round(total / GOAL * 100));
+  $('total').textContent = total.toLocaleString();
+  $('total2').textContent = total.toLocaleString();
+  $('count').textContent = list.length;
+  $('pct').textContent = pct;
+  $('bar').style.width = pct + '%';
+
+  const box = $('list');
+  box.textContent = '';
+  if (!list.length) {
+    const p = document.createElement('p');
+    p.className = 'muted center';
+    p.textContent = 'No payments recorded yet.';
+    box.appendChild(p);
+    return;
+  }
+  list.forEach(function (m, i) {
+    const card = document.createElement('div');
+    card.className = 'card payment';
+    const info = document.createElement('span');
+    info.textContent = '✅ ' + m.d;
+    const amt = document.createElement('b');
+    amt.style.color = 'var(--gold)';
+    amt.textContent = 'Ksh ' + Number(m.a).toLocaleString();
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'btn small';
+    del.textContent = '✕';
+    del.setAttribute('aria-label', 'Remove ' + m.d);
+    del.onclick = function () { deletePayment(i, del); };
+    card.append(info, amt, del);
+    box.appendChild(card);
+  });
+}
+
+// Two taps: the first asks for confirmation, the second removes the entry
+function deletePayment(i, btn) {
+  if (btn.dataset.armed !== '1') {
+    btn.dataset.armed = '1';
+    btn.textContent = 'Tap again';
+    btn.classList.add('danger');
+    setTimeout(function () {
+      btn.dataset.armed = '';
+      btn.textContent = '✕';
+      btn.classList.remove('danger');
+    }, 3000);
+    return;
+  }
+  const list = getPayments();
+  list.splice(i, 1);
+  savePayments(list);
+  render();
+  flash('Entry removed.', false);
+}
+
+function addMoney() {
+  const d = $('desc').value.trim();
+  const a = parseInt($('amt').value, 10);
+  if (!d) { flash('Type what the job was.', true); return; }
+  if (!a || a < 1 || a > 10000000) { flash('Enter an amount between 1 and 10,000,000.', true); return; }
+  const list = getPayments();
+  list.push({d: d.slice(0, 80), a: a});
+  savePayments(list);
+  $('desc').value = '';
+  $('amt').value = '';
+  render();
+  flash('Payment added.', false);
+}
+
+// Share link is built here so the text stays in one place
+$('shareBtn').href = 'https://wa.me/?text=' + encodeURIComponent(SHARE_TEXT);
+</script>
+</body>
+</html>
